@@ -89,43 +89,44 @@ export function load() {
     const button = control.querySelector('button');
     function updatePortrait() {
         const { id, name } = roster.get(settings.champion);
-        button.title = 'Настройки темы · ' + name;
+        button.title = 'Theme Settings · ' + name;
         button.setAttribute('aria-label', button.title);
         button.style.setProperty('background-image', 'url("' + imageUrl(id + '.png') + '")', 'important');
     }
     updatePortrait();
     const dialog = document.createElement('div');
     dialog.id = 'locke-settings';
+    dialog.lang = 'en';
     dialog.setAttribute('role', 'dialog');
     dialog.setAttribute('aria-labelledby', 'locke-title');
     dialog.innerHTML = `
         <header>
             <h2 id="locke-title" aria-live="polite"></h2>
-            <button type="button" aria-controls="locke-loading" aria-pressed="true">Экран загрузки</button>
-            <button type="button" aria-controls="locke-champions" aria-pressed="false">Выбор чемпиона</button>
-            <button type="button" id="locke-reset">Сбросить настройки</button>
+            <button type="button" aria-controls="locke-loading" aria-pressed="true">Loading Screen</button>
+            <button type="button" aria-controls="locke-champions" aria-pressed="false">Choose Champion</button>
+            <button type="button" id="locke-reset">Reset Settings</button>
         </header>
         <div class="locke-body">
             <section id="locke-loading">
-                <h3>Фон загрузки и лобби</h3>
+                <h3>Loading Screen &amp; Lobby Background</h3>
                 <div class="locke-art-panel">
                     <div class="locke-preview" aria-hidden="true"></div>
                     <strong aria-live="polite"></strong>
                     <div class="locke-hd">Full HD · 1920 × 1080</div>
                 </div>
                 <h3 class="locke-total"></h3>
-                <div class="locke-cards" role="radiogroup" aria-label="Фон загрузки"></div>
+                <div class="locke-cards" role="radiogroup" aria-label="Loading screen background"></div>
             </section>
             <section id="locke-champions" inert>
                 <div class="locke-tools">
-                    <input type="search" placeholder="Поиск по имени" aria-label="Поиск по имени" autocomplete="off">
+                    <input type="search" placeholder="Search by name" aria-label="Search by name" autocomplete="off">
                     <span id="locke-count"></span>
                 </div>
-                <div id="locke-grid" aria-label="Чемпионы темы"></div>
-                <p hidden>Чемпион не найден. Попробуйте другое имя.</p>
+                <div id="locke-grid" aria-label="Champions"></div>
+                <p hidden>No champions found. Try another name.</p>
             </section>
         </div>
-        <footer><span role="status"></span><button type="button" id="locke-done">Готово</button></footer>`;
+        <footer><span role="status"></span><button type="button" id="locke-done">Done</button></footer>`;
 
     const loading = dialog.querySelector('#locke-loading');
     const picker = dialog.querySelector('#locke-champions');
@@ -139,16 +140,16 @@ export function load() {
             card.hidden = !card.dataset.search.includes(query);
             if (!card.hidden) count++;
         }
-        picker.querySelector('#locke-count').textContent = count + ' из ' + roster.size;
+        picker.querySelector('#locke-count').textContent = count + ' of ' + roster.size;
         picker.querySelector('p').hidden = count !== 0;
         grid.scrollTop = 0;
     }
     function buildGrid() {
-        for (const { id, name, slug } of champions) {
+        for (const { id, name, slug, ru } of champions) {
             const card = document.createElement('button');
             card.type = 'button';
             card.value = id;
-            card.dataset.search = [name, id, slug].map(normalize).join(' ');
+            card.dataset.search = [name, id, slug, ru].map(normalize).join(' ');
             const icon = new Image(66, 66);
             icon.alt = '';
             icon.loading = 'lazy';
@@ -195,7 +196,7 @@ export function load() {
             gallery.appendChild(label);
         }
         for (const {num, name} of skins) add('skin-' + num, name, skinUrl(id, num));
-        loading.querySelector('.locke-total').textContent = 'Фоны · ' + gallery.childElementCount;
+        loading.querySelector('.locke-total').textContent = 'Backgrounds · ' + gallery.childElementCount;
     }
     function revealSelection() {
         const choice = gallery.querySelector('input:checked').parentElement;
@@ -204,7 +205,7 @@ export function load() {
     function refresh() {
         const champion = roster.get(settings.champion);
         const name = champion.name;
-        dialog.querySelector('#locke-title').textContent = name.toLocaleUpperCase('ru-RU');
+        dialog.querySelector('#locke-title').textContent = name.toLocaleUpperCase('en-US');
         for (const card of grid.children) card.setAttribute('aria-pressed', String(card.value === settings.champion));
         if (loading.inert) return;
         if (gallery.dataset.champion !== champion.id) buildGallery(champion);
@@ -226,7 +227,7 @@ export function load() {
                 localStorage.setItem('LockeTheme.' + key, value);
             }
         } catch {
-            dialog.querySelector('[role=status]').textContent = 'Настройки действуют до перезагрузки';
+            dialog.querySelector('[role=status]').textContent = 'Settings will reset when the client restarts.';
         }
     }
     gallery.addEventListener('change', ({ target }) => {

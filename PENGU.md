@@ -14,11 +14,11 @@ This theme changes the League client only. It doesn't unlock skins or change how
 3. Enable Pengu Loader and start or restart the League client.
 
 ## Settings
-Click the **champion portrait next to TFT**. The menu is in Russian.
+Click the **champion portrait next to TFT**.
 
-- **Choose Champion** (Выбор чемпиона) — search in English or Russian and select a champion.
-- **Loading Screen** (Экран загрузки) — click a thumbnail to change the background. Your choice saves automatically.
-- **Done** (Готово) — close settings. **Reset Settings** (Сбросить настройки) clears saved choices for all champions.
+- **Choose Champion** — search in English or Russian and select a champion.
+- **Loading Screen** — click a thumbnail to change the background. Your choice saves automatically.
+- **Done** — close settings. **Reset Settings** clears saved choices for all champions.
 
 ## Support
 Reply in this thread or [open a GitHub issue](https://github.com/UnnamedHumand/Any-Champ-Theme/issues). Include your League client and Pengu Loader versions.
