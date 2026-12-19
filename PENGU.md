@@ -16,9 +16,9 @@ This theme changes the League client only. It doesn't unlock skins or change how
 ## Settings
 Click the **champion portrait next to TFT**. The menu is in Russian.
 
-- **Выбор чемпиона** — search in English or Russian and select a champion.
-- **Экран загрузки** — click a thumbnail to change the background. Your choice saves automatically.
-- **Готово** — close settings. **Сбросить настройки** clears saved choices for all champions.
+- **Choose Champion** (Выбор чемпиона) — search in English or Russian and select a champion.
+- **Loading Screen** (Экран загрузки) — click a thumbnail to change the background. Your choice saves automatically.
+- **Done** (Готово) — close settings. **Reset Settings** (Сбросить настройки) clears saved choices for all champions.
 
 ## Support
 Reply in this thread or [open a GitHub issue](https://github.com/UnnamedHumand/Any-Champ-Theme/issues). Include your League client and Pengu Loader versions.
