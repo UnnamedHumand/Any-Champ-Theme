@@ -1,0 +1,674 @@
+/* Locke Theme — Pengu Loader 1.1.6 */
+:root {
+    --locke-ink: #060b18;
+    --locke-panel: #0d1729;
+    --locke-text: #e7edf8;
+    --locke-muted: #9aaec6;
+    --locke-violet: #9f86ff;
+    --locke-teal: #71dbd7;
+    --locke-line: rgba(137, 159, 233, .27);
+    --locke-wallpaper: url('./assets/loading-1920.jpg');
+    --locke-hero: linear-gradient(90deg, rgba(5, 10, 23, .98) 0%, rgba(5, 10, 23, .76) 24%, rgba(10, 15, 36, .25) 65%, rgba(5, 10, 23, .43) 100%),
+        linear-gradient(0deg, #060b18 0%, rgba(6, 11, 24, .05) 56%, rgba(6, 11, 24, .3) 100%),
+        var(--locke-wallpaper);
+    --locke-lobby: linear-gradient(90deg, rgba(5, 10, 23, .91), rgba(12, 18, 41, .64) 63%, rgba(6, 11, 24, .82)),
+        linear-gradient(0deg, rgba(6, 11, 24, .92), transparent 68%),
+        var(--locke-lobby-art, var(--locke-wallpaper));
+    --color-gold-1: #e7edf8 !important;
+    --color-gold-2: #bcb0ff !important;
+    --color-gold-3: #9f86ff !important;
+    --color-gold-4: #637ac6 !important;
+    --color-gold-5: #35456f !important;
+    --color-gold-6: #1d2c48 !important;
+    --color-gold-7: #121c30 !important;
+    --color-grey-1: #e7edf8 !important;
+    --color-grey-2: #a1b2c8 !important;
+    --color-grey-3: #7288a8 !important;
+    --color-grey-4: #4c607d !important;
+    --color-grey-5: #2a3951 !important;
+    --color-grey-6: #141f32 !important;
+    --color-grey-7: #0b1423 !important;
+}
+
+:root[data-locke-width="2560"] {
+    --locke-wallpaper: url('./assets/loading-2560.jpg');
+}
+:root[data-locke-width="3840"] {
+    --locke-wallpaper: url('./assets/loading-3840.jpg');
+}
+
+#rcp-fe-viewport-root {
+    color: var(--locke-text);
+    background: var(--locke-ink) !important;
+}
+
+#rcp-fe-viewport-root::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: inset 0 0 0 1px var(--skin-line),
+                inset 0 0 35px color-mix(in srgb, var(--skin-accent) 15%, transparent);
+}
+
+/* Main screen: local character illustration, with darker left side for text. */
+[data-screen-name='rcp-fe-lol-home-screen'],
+#rcp-fe-lol-home-app,
+.home-application,
+.home-root {
+    background-color: transparent !important;
+}
+
+.info-hub-riot,
+.jade-home-page,
+.home-backdrop,
+.home-background,
+.home-background-container,
+.home-hub-background,
+.home-application > lol-uikit-full-page-backdrop,
+[data-screen-name='rcp-fe-lol-home-screen'] > lol-uikit-full-page-backdrop {
+    background: var(--locke-hero) center / cover no-repeat !important;
+}
+.home-backdrop > video,
+.home-background > video,
+.home-background-container > video,
+.home-hub-background > video,
+.home-backdrop > .lol-uikit-video-content,
+.home-background > .lol-uikit-video-content,
+.home-backdrop > lol-uikit-video,
+.home-background > lol-uikit-video,
+.home-backdrop > lol-uikit-background-switcher,
+.home-background > lol-uikit-background-switcher {
+    opacity: 0 !important;
+}
+
+/* Keep the artwork independent of the client's sliding background switcher. */
+:root .parties-background {
+    position: relative;
+    background: var(--locke-ink) !important;
+}
+:root .parties-background::before {
+    content: '';
+    position: absolute;
+    inset: 79px 0 0;
+    pointer-events: none;
+    background-image: var(--locke-lobby) !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+    background-position: center !important;
+}
+
+/* Only show the startup artwork until the client mounts its screens. */
+#rcp-fe-viewport-root:not(:has(.main-nav-bar, .lol-social-sidebar, .style-profile-sub-nav, .rcp-fe-lol-profiles-main)),
+.lol-loading-screen-container.lol-loading-screen-default-state {
+    background:
+        radial-gradient(ellipse at 50% 54%, rgba(6, 11, 24, .78), transparent 43%),
+        linear-gradient(0deg, rgba(6, 11, 24, .93), rgba(6, 11, 24, .28) 76%),
+        linear-gradient(90deg, rgba(5, 10, 23, .55), transparent 68%),
+        var(--locke-start, var(--locke-wallpaper)) 50% 15% / cover no-repeat #060b18 !important;
+}
+
+:root .parties-background .parties-background-mask {
+    background: linear-gradient(180deg, rgba(6,11,24,.52), transparent 32%, rgba(6,11,24,.4)) !important;
+}
+:root .parties-background :is(lol-uikit-background-switcher, .uikit-background-switcher),
+:root .parties-background > :is(video, lol-uikit-video) {
+    opacity: 0 !important;
+}
+
+/* The navigation app spans the Play area and tabs, ending before the profile. */
+.rcp-fe-lol-navigation-app:has(.main-nav-bar) {
+    background: linear-gradient(90deg, var(--skin-edge), var(--skin-base) 215px, var(--skin-secondary) 70%, var(--skin-surface)) !important;
+    box-shadow: inset 0 -1px var(--skin-line);
+}
+.rcp-fe-lol-navigation-app .main-nav-bar {
+    background: transparent !important;
+    border-top-color: var(--skin-accent) !important;
+}
+
+.main-navigation-menu-item,
+.navigation-bar .section,
+lol-uikit-navigation-bar .section,
+lol-uikit-navigation-item {
+    color: var(--skin-label) !important;
+    transition: color .18s ease, background-color .18s ease;
+}
+
+.main-navigation-menu-item:hover,
+.navigation-bar .section:hover,
+lol-uikit-navigation-bar .section:hover,
+lol-uikit-navigation-item:hover {
+    color: var(--locke-text) !important;
+}
+
+.main-navigation-menu-item.active,
+.navigation-bar .section.active,
+lol-uikit-navigation-bar .section.active,
+lol-uikit-navigation-item.active,
+lol-uikit-navigation-item[selected] {
+    color: var(--skin-highlight) !important;
+    background-image: linear-gradient(0deg, color-mix(in srgb, var(--skin-accent) 17%, transparent), transparent 90%) !important;
+}
+
+.section.active .section-glow {
+    background: linear-gradient(90deg, transparent, var(--skin-highlight), transparent) !important;
+}
+
+.main-navigation-menu-item.active::after,
+.navigation-bar .section.active::after {
+    border-color: var(--skin-highlight) !important;
+}
+
+/* Play: faceted crystal styling while preserving the original label and states. */
+.jade-play-button:not(:disabled),
+.play-button-container {
+    background: linear-gradient(120deg, var(--skin-button), var(--skin-blend) 60%, var(--skin-edge)) !important;
+    border: 1px solid var(--skin-accent) !important;
+    border-radius: 3px 12px 3px 12px !important;
+    box-shadow: inset 0 0 16px color-mix(in srgb, var(--skin-highlight) 10%, transparent),
+                0 0 13px color-mix(in srgb, var(--skin-accent) 32%, transparent);
+    transition: box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+.jade-play-button:not(:disabled):hover,
+.play-button-container:hover {
+    border-color: var(--skin-highlight) !important;
+    background: linear-gradient(120deg, var(--skin-blend), var(--skin-button) 60%, var(--skin-badge)) !important;
+    box-shadow: 0 0 20px color-mix(in srgb, var(--skin-highlight) 40%, transparent);
+}
+.basic-button .play-button-frame,
+.league-client-logo .league-logo,
+.league-client-logo .play-button-hover-magic,
+.league-client-logo .play-button-video,
+.league-client-logo .large-video {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+/* The hidden League logo must not reserve space in either Play or Party. */
+.basic-button .play-button-container {
+    box-sizing: border-box;
+}
+.basic-button .play-button-container .play-button-content {
+    inset: 0 !important;
+    box-sizing: border-box;
+    margin: 0;
+    width: 100% !important;
+    height: 100% !important;
+}
+.basic-button .play-button-container .play-button-content .play-button-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100% !important;
+    height: 100% !important;
+}
+.play-button-text {
+    color: #f2f4ff !important;
+}
+
+.locke-no-glow .play-button-container {
+    box-shadow: none !important;
+}
+#locke-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: none;
+    margin: 0 16px;
+    z-index: 12;
+    pointer-events: auto;
+    -webkit-app-region: no-drag;
+}
+
+#locke-settings {
+    position: absolute;
+    inset: 11.25% 17.5% 0 0;
+    z-index: 100;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    box-sizing: border-box;
+    color: #c8c2b3;
+    background: #010a13;
+    border: 2px solid #785a28;
+    box-shadow: 0 15px 60px #000c;
+    font-family: var(--font-body, 'LoL Body'), sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+    pointer-events: auto;
+    -webkit-app-region: no-drag;
+}
+#locke-settings :is(h2,h3,button) {
+    margin: 0;
+    font-family: var(--font-display, 'LoL Display'), sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+#locke-settings button {
+    border: 1px solid #b89855;
+    background: #1e2328;
+    color: #cdbe91;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+#locke-settings button:hover { color: #f0e6d2; border-color: #f0d594; }
+#locke-settings :focus-visible { outline: 2px solid #83e5e4; outline-offset: -3px; }
+#locke-settings header, #locke-settings footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+#locke-settings header {
+    margin: 0 20px;
+    padding: 17px 0;
+    border-bottom: 1px solid #293138;
+}
+#locke-settings h2 { font-size: 20px; color: #a09b8c; white-space: nowrap; }
+#locke-settings h2::after { content: '/'; margin: 0 6px 0 12px; }
+#locke-settings h3 { color: #f0e6d2; }
+#locke-settings h3 { font-size: 17px; margin-bottom: 12px; }
+#locke-settings #locke-reset { font-size: 13px; text-transform: none; }
+#locke-settings .locke-body {
+    display: grid;
+    padding: 18px 0 12px;
+    overflow: auto;
+}
+#locke-settings .locke-body > section {
+    grid-area: 1 / 1;
+    min-width: 0;
+    padding: 0 26px;
+    overflow: auto;
+    transition: opacity 160ms ease-out, visibility 0s;
+}
+#locke-settings .locke-body > section[inert] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 110ms ease-in, visibility 0s 110ms;
+}
+@media (prefers-reduced-motion: reduce) {
+    #locke-settings .locke-body > section,
+    #locke-settings .locke-body > section[inert] { transition: none; }
+}
+#locke-settings #locke-loading {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 24px;
+}
+#locke-settings .locke-art-panel {
+    grid-area: 2 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+#locke-settings .locke-art-panel strong {
+    color: #e5c788;
+    font-family: var(--font-display, 'LoL Display'), sans-serif;
+    font-size: 17px;
+}
+#locke-settings .locke-preview {
+    --picture: var(--locke-start);
+    aspect-ratio: 16 / 9;
+    background: #03070c var(--picture) center / contain no-repeat;
+    border: 1px solid #645132;
+}
+#locke-settings .locke-cards {
+    display: grid;
+    grid-area: 2 / 2;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    position: relative;
+    overflow-y: auto;
+    padding-right: 8px;
+    align-content: start;
+    gap: 10px;
+    scrollbar-color: var(--skin-scroll) var(--skin-base);
+}
+#locke-settings label { cursor: pointer; position: relative; }
+#locke-settings .locke-cards input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+#locke-settings .locke-cards span {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 98px;
+    box-sizing: border-box;
+    padding: 32px 6px 6px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.2;
+    text-shadow: 0 1px 3px black;
+    border: 1px solid #4c535a;
+    color: #eee5cd;
+    background: linear-gradient(0deg,#010a13 1%,#010a13a8 32%,transparent 74%),var(--picture) center 7% / cover;
+    font-weight: bold;
+}
+#locke-settings .locke-cards :is(input:checked + span,span:hover) {
+    border-color: #e5bf6b;
+    box-shadow: inset 0 0 0 1px #c8aa6e;
+}
+#locke-settings .locke-cards input:focus-visible + span { outline: 2px solid #83e5e4; }
+#locke-settings input:checked + span::after {
+    content: '✓';
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: #07101a;
+    background: #e5bf6b;
+    padding: 0 5px;
+}
+#locke-settings footer {
+    margin: 0 20px;
+    padding: 12px 0;
+    border-top: 1px solid #293138;
+    justify-content: center;
+}
+#locke-settings footer span:not(:empty) { margin-right: 20px; color: #efbf64; }
+#locke-settings #locke-done { min-width: 126px; }
+#locke-portrait {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 2px solid var(--skin-accent);
+    border-radius: 50%;
+    background: #10172a url('./assets/portrait.png') center / 110% no-repeat;
+    box-shadow: inset 0 0 0 1px #141022, 0 0 0 2px #060c17, 0 0 0 3px var(--skin-line);
+    pointer-events: auto;
+    -webkit-app-region: no-drag;
+    cursor: pointer;
+}
+#locke-portrait::after {
+    content: '⚙';
+    position: absolute;
+    bottom: -6px;
+    right: -7px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font: 15px/18px 'Segoe UI Symbol', sans-serif;
+    text-align: center;
+    color: #e1c388;
+    background: #010a13;
+    border: 1px solid #b89855;
+}
+#locke-portrait:hover,
+#locke-portrait:focus-visible,
+#locke-portrait[aria-expanded="true"] {
+    border-color: var(--skin-highlight);
+    box-shadow: 0 0 0 2px var(--skin-edge), 0 0 12px var(--skin-accent);
+}
+
+/* Friends, conversations, chat and notifications */
+.lol-social-sidebar,
+lol-social-panel {
+    background: linear-gradient(180deg, var(--skin-surface), var(--skin-base)) !important;
+    color: var(--locke-text) !important;
+}
+.lol-social-sidebar {
+    background: linear-gradient(180deg, var(--skin-edge), var(--skin-surface) 185px, var(--skin-base)) !important;
+    box-shadow: inset 1px 0 var(--skin-line);
+    box-sizing: border-box;
+}
+.lol-social-identity,
+.lol-social-roster .group-header,
+.chat-header,
+.conversation-header {
+    border-bottom-color: var(--locke-line) !important;
+}
+lol-social-roster-member:hover,
+.lol-social-roster-member:hover,
+lol-social-chat-window .conversation.active {
+    background-color: var(--skin-edge) !important;
+}
+/* The outer host stays mounted even when the chat is closed. */
+lol-social-chat-window #chat-window-wrapper,
+.lol-social-chat-input {
+    background-color: var(--locke-panel) !important;
+    border-color: var(--locke-line) !important;
+}
+.chat-bubble .my-bubble,
+.chat-bubble.my-bubble {
+    background-color: #303d73 !important;
+    color: var(--locke-text) !important;
+}
+lol-social-chat-window .conversation.active::before {
+    background-color: var(--locke-teal) !important;
+}
+.social-count-badge,
+.mission-button .count-badge {
+    background-color: var(--skin-badge) !important;
+    color: white !important;
+}
+
+/* Common UI kit: secondary surfaces, links and action controls */
+lol-uikit-flat-button,
+lol-uikit-flat-button-secondary,
+.lol-uikit-flat-button-normal,
+.button-type-secondary {
+    color: var(--locke-text) !important;
+    border-color: #647bbe !important;
+}
+lol-uikit-flat-button:not([disabled]):hover,
+lol-uikit-flat-button-secondary:not([disabled]):hover,
+.lol-uikit-flat-button-normal:not([disabled]):hover {
+    color: var(--locke-teal) !important;
+    border-color: var(--locke-teal) !important;
+}
+.lol-uikit-flat-button-inner,
+.lol-uikit-flat-button-normal {
+    background-color: #19284a !important;
+    background-image: linear-gradient(145deg, rgba(106, 115, 219, .21), rgba(49, 112, 139, .08)) !important;
+}
+lol-uikit-dialog-frame,
+.lol-uikit-dialog-frame,
+.dialog-frame {
+    color: var(--locke-text) !important;
+    border-color: var(--locke-line) !important;
+}
+/* Tooltip and flyout wrappers include transparent space around their arrows. */
+lol-uikit-dialog-frame .dialog-content,
+.lol-uikit-dialog-frame .dialog-content,
+.dialog-frame .dialog-content {
+    background-color: #101a30 !important;
+}
+lol-uikit-flat-input,
+lol-uikit-dropdown,
+.dropdown-container,
+.chat-input {
+    color: var(--locke-text) !important;
+    border-color: #455c8c !important;
+}
+lol-uikit-flat-input:focus-within,
+.chat-input:focus-within {
+    border-color: var(--locke-teal) !important;
+    outline-color: var(--locke-teal) !important;
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--skin-scroll) !important;
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--skin-highlight) !important;
+}
+
+/* Collections, profile, loot and store: consistent color accents.
+   Keep original artwork as well as meaningful status colors. */
+.collections-sub-nav-container,
+.style-profile-sub-nav,
+.loot-display-category-tab,
+.__rcp-fe-lol-store .navbar,
+.nav-tab {
+    color: var(--locke-text) !important;
+    border-color: var(--locke-line) !important;
+}
+.loot-display-category-tab .loot-category-tab.selected,
+.nav-tab.active,
+.nav-tab.selected {
+    color: var(--locke-teal) !important;
+    border-bottom-color: var(--locke-teal) !important;
+}
+.loot-display-category-tab .loot-category-tab.selected::after {
+    background-color: var(--locke-teal) !important;
+}
+.collections-application,
+.loot-backdrop,
+.store-backdrop,
+.yourshop-root {
+    background-color: var(--locke-ink) !important;
+}
+.parties-header-button-container,
+.parties-game-type-card-categories,
+.parties-footer-notifications,
+.collection-ownership-filter,
+.collection-grouping-options,
+.collection-sort-options {
+    border-color: var(--locke-line) !important;
+}
+/* Lottie writes presentation attributes. Keep its animated opacity and geometry. */
+.hextech-loading-animation,
+.loading-spinner:has(.hextech-loading-animation) {
+    filter: none !important;
+}
+.hextech-loading-animation svg :where([stroke]:not([stroke="none"])) {
+    stroke: var(--skin-accent) !important;
+}
+.hextech-loading-animation svg :is([stroke="rgb(70,55,20)"], [stroke="rgb(70, 55, 20)"]) {
+    stroke: var(--skin-line) !important;
+}
+.hextech-loading-animation svg :is([stroke="rgb(120,90,40)"], [stroke="rgb(120, 90, 40)"]) {
+    stroke: var(--skin-highlight) !important;
+}
+.hextech-loading-animation svg :is([stroke="rgb(1,10,19)"], [stroke="rgb(1, 10, 19)"]) {
+    stroke: var(--skin-surface) !important;
+}
+.loading-spinner:not(.hextech-loading-animation):not(:has(.hextech-loading-animation)),
+.lol-loading-screen-spinner,
+.lol-loading-screen-progress-bar-progress {
+    filter: hue-rotate(197deg) saturate(1.1) !important;
+}
+.lol-loading-screen-status-text {
+    color: var(--locke-text) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .play-button-container,
+    .main-navigation-menu-item,
+    .navigation-bar .section {
+        transition: none !important;
+    }
+}
+
+
+#locke-settings [hidden] { display: none !important; }
+#locke-settings header { justify-content: flex-start; gap: 16px; }
+#locke-settings header [aria-controls] {
+    border: none;
+    padding: 9px 4px;
+    background: transparent;
+    color: #92a8bd;
+    font-size: 16px;
+}
+#locke-settings header [aria-controls]:is(:hover,[aria-pressed=true]) {
+    color: #f0e6d2;
+    background: linear-gradient(90deg,transparent,#ddc084,transparent) center bottom / 100% 2px no-repeat;
+}
+#locke-settings #locke-reset { margin-left: auto; }
+#locke-settings .locke-hd { font-size: 14px; color: #92a8bd; }
+#locke-settings .locke-body { grid-template-rows: minmax(0,1fr); }
+#locke-settings #locke-champions { display: flex; flex-direction: column; gap: 16px; }
+#locke-settings .locke-tools { display: flex; align-items: center; gap: 16px; }
+#locke-settings .locke-tools input {
+    background: #09131c;
+    border: 1px solid #785a28;
+    color: #f0e6d2;
+    font: inherit;
+    width: 280px;
+    padding: 8px 12px;
+    user-select: text;
+}
+#locke-count { margin-right: auto; color: #92a8bd; }
+#locke-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(89px,1fr));
+    gap: 14px 6px;
+    overflow-y: auto;
+    scrollbar-color: var(--skin-scroll) var(--skin-base);
+}
+#locke-settings #locke-grid button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 0;
+    gap: 6px;
+    font-family: inherit;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.2;
+    letter-spacing: normal;
+    text-transform: none;
+    background: none;
+    border: none;
+    color: #a4b6c8;
+}
+#locke-grid img { border: 1px solid #645132; width:66px; height:66px; }
+#locke-settings #locke-grid button:is(:hover,[aria-pressed=true]) { color: #f0e6d2; }
+#locke-grid button:hover img { border-color: #f0d594; }
+#locke-settings #locke-grid [aria-pressed=true] {
+    background: linear-gradient(0deg,#b68c453d,transparent);
+    box-shadow: inset 0 -2px #dbb65c;
+}
+#locke-grid [aria-pressed=true] img { outline: 2px solid #f0d594; }
+
+
+/* Tint UI surfaces and masks only. Keep portraits, currencies and presence indicators intact. */
+.main-nav-bar .main-navigation-menu-item:not([disabled]) .menu-item-icon {
+    background-color: var(--skin-accent) !important;
+}
+.main-nav-bar .main-navigation-menu-item:not([disabled]):is([active],:hover) .menu-item-icon {
+    background-color: var(--skin-highlight) !important;
+}
+.main-nav-bar .main-navigation-menu-item:not([disabled]) :is(.menu-item-small-text,.menu-item-label,.menu-item-text) {
+    color: var(--skin-label) !important;
+}
+.main-nav-bar .main-navigation-menu-item:is([active],:hover):not([disabled]) :is(.menu-item-small-text,.menu-item-label,.menu-item-text) {
+    color: var(--skin-highlight) !important;
+}
+#locke-portrait::after {
+    color: var(--skin-label);
+    border-color: var(--skin-accent);
+    background: var(--skin-base);
+}
+.lol-social-sidebar :is(.alpha-version-panel,.lol-social-identity,.social-button) {
+    border-color: var(--skin-line) !important;
+}
+.lol-social-sidebar .alpha-version-panel {
+    background-color: var(--skin-surface) !important;
+}
+.lol-social-sidebar .lol-social-roster-group .group:not(.unread) .group-header {
+    background-color: var(--skin-base) !important;
+    color: var(--skin-label) !important;
+}
+.lol-social-sidebar .lol-social-roster-group .group:not(.unread) .group-header:hover {
+    background-color: var(--skin-edge) !important;
+    color: var(--skin-highlight) !important;
+}
+:root :is(.ps-scrollbar-y-rail,.ps-scrollbar-x-rail,.ps__rail-y,.ps__rail-x)
+:is(.ps-scrollbar-y,.ps-scrollbar-x,.ps__thumb-y,.ps__thumb-x,.ps__scrollbar-y,.ps__scrollbar-x) {
+    background-color: var(--skin-scroll) !important;
+    border-color: var(--skin-base) !important;
+}
+:root :is(.ps-scrollbar-y-rail,.ps-scrollbar-x-rail,.ps__rail-y,.ps__rail-x):hover
+:is(.ps-scrollbar-y,.ps-scrollbar-x,.ps__thumb-y,.ps__thumb-x,.ps__scrollbar-y,.ps__scrollbar-x) {
+    background-color: var(--skin-highlight) !important;
+}
