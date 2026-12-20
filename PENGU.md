@@ -21,5 +21,9 @@ Click the **champion portrait next to TFT**.
 - **Loading Screen** — click a thumbnail to change the background. Your choice saves automatically.
 - **Done** — close settings. The first launch picks a random champion and skin. Your theme stays the same until you change it.
 
+## Contact
+
+For questions or feedback about the theme, message me on Discord at `@comb0brak3r`.
+
 ## Support
 Reply in this thread or [open a GitHub issue](https://github.com/UnnamedHumand/Any-Champ-Theme/issues). Include your League client and Pengu Loader versions.
