@@ -1,7 +1,7 @@
 /* Locke Theme — Pengu Loader 1.1.6 */
 :root {
     --locke-ink: #060b18;
-    --locke-panel: #0d1729;
+    --locke-panel: var(--skin-surface, #0d1729);
     --locke-text: #e7edf8;
     --locke-muted: #9aaec6;
     --locke-violet: #9f86ff;
@@ -263,7 +263,6 @@ lol-uikit-navigation-item[selected] {
 #locke-settings h2::after { content: '/'; margin: 0 6px 0 12px; }
 #locke-settings h3 { color: #f0e6d2; }
 #locke-settings h3 { font-size: 17px; margin-bottom: 12px; }
-#locke-settings #locke-reset { font-size: 13px; text-transform: none; }
 #locke-settings .locke-body {
     display: grid;
     padding: 18px 0 12px;
@@ -318,7 +317,7 @@ lol-uikit-navigation-item[selected] {
     padding-right: 8px;
     align-content: start;
     gap: 10px;
-    scrollbar-color: var(--skin-scroll) var(--skin-base);
+    scrollbar-color: auto;
 }
 #locke-settings label { cursor: pointer; position: relative; }
 #locke-settings .locke-cards input {
@@ -413,10 +412,12 @@ lol-social-panel {
     box-sizing: border-box;
 }
 .lol-social-identity,
-.lol-social-roster .group-header,
+.lol-social-roster .group-header {
+    border-bottom-color: var(--locke-line) !important;
+}
 .chat-header,
 .conversation-header {
-    border-bottom-color: var(--locke-line) !important;
+    border-bottom-color: var(--skin-line) !important;
 }
 lol-social-roster-member:hover,
 .lol-social-roster-member:hover,
@@ -427,15 +428,15 @@ lol-social-chat-window .conversation.active {
 lol-social-chat-window #chat-window-wrapper,
 .lol-social-chat-input {
     background-color: var(--locke-panel) !important;
-    border-color: var(--locke-line) !important;
+    border-color: var(--skin-line) !important;
 }
 .chat-bubble .my-bubble,
 .chat-bubble.my-bubble {
-    background-color: #303d73 !important;
+    background-color: var(--skin-badge) !important;
     color: var(--locke-text) !important;
 }
 lol-social-chat-window .conversation.active::before {
-    background-color: var(--locke-teal) !important;
+    background-color: var(--skin-accent) !important;
 }
 .social-count-badge,
 .mission-button .count-badge {
@@ -466,13 +467,13 @@ lol-uikit-dialog-frame,
 .lol-uikit-dialog-frame,
 .dialog-frame {
     color: var(--locke-text) !important;
-    border-color: var(--locke-line) !important;
+    border-color: var(--skin-line) !important;
 }
 /* Tooltip and flyout wrappers include transparent space around their arrows. */
 lol-uikit-dialog-frame .dialog-content,
 .lol-uikit-dialog-frame .dialog-content,
 .dialog-frame .dialog-content {
-    background-color: #101a30 !important;
+    background-color: var(--locke-panel) !important;
 }
 lol-uikit-flat-input,
 lol-uikit-dropdown,
@@ -574,7 +575,6 @@ lol-uikit-flat-input:focus-within,
     color: #f0e6d2;
     background: linear-gradient(90deg,transparent,#ddc084,transparent) center bottom / 100% 2px no-repeat;
 }
-#locke-settings #locke-reset { margin-left: auto; }
 #locke-settings .locke-hd { font-size: 14px; color: #92a8bd; }
 #locke-settings .locke-body { grid-template-rows: minmax(0,1fr); }
 #locke-settings #locke-champions { display: flex; flex-direction: column; gap: 16px; }
@@ -590,13 +590,44 @@ lol-uikit-flat-input:focus-within,
 }
 #locke-count { margin-right: auto; color: #92a8bd; }
 #locke-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill,minmax(89px,1fr));
-    gap: 14px 6px;
     overflow-y: auto;
-    scrollbar-color: var(--skin-scroll) var(--skin-base);
+    overflow-anchor: none;
+    scrollbar-color: auto;
+    padding: 0 0 10px;
+    background: radial-gradient(ellipse at 55% 120%, #07344388, transparent 72%);
 }
-#locke-settings #locke-grid button {
+#locke-settings #locke-grid h3 {
+    margin: 0 0 18px;
+    font-size: 17px;
+    letter-spacing: .04em;
+}
+#locke-grid [role="group"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(89px, 1fr));
+    gap: 14px 6px;
+}
+#locke-favourite, #locke-fav-empty { margin-bottom: 24px; }
+#locke-fav-empty { color: #a09b8c; font-size: 14px; }
+:is(#locke-grid, #locke-settings .locke-cards)::-webkit-scrollbar {
+    width: 12px;
+    background: transparent;
+}
+:is(#locke-grid, #locke-settings .locke-cards)::-webkit-scrollbar-button { display: none; height: 0; }
+:is(#locke-grid, #locke-settings .locke-cards)::-webkit-scrollbar-track { background: transparent; }
+:is(#locke-grid, #locke-settings .locke-cards)::-webkit-scrollbar-thumb {
+    min-height: 28px;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    background-clip: padding-box;
+    background-color: var(--skin-scroll) !important;
+}
+:is(#locke-grid, #locke-settings .locke-cards)::-webkit-scrollbar-thumb:hover {
+    background-color: var(--skin-highlight) !important;
+}
+#locke-grid [data-id] { position: relative; min-width: 0; }
+#locke-settings #locke-grid .locke-pick {
+    width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -612,14 +643,42 @@ lol-uikit-flat-input:focus-within,
     border: none;
     color: #a4b6c8;
 }
-#locke-grid img { border: 1px solid #645132; width:66px; height:66px; }
-#locke-settings #locke-grid button:is(:hover,[aria-pressed=true]) { color: #f0e6d2; }
+#locke-grid .locke-pick img {
+    width: 66px;
+    height: 66px;
+    border: 1px solid #645132;
+}
+#locke-settings #locke-grid .locke-pick:is(:hover,[aria-pressed=true]) { color: #f0e6d2; }
 #locke-grid button:hover img { border-color: #f0d594; }
-#locke-settings #locke-grid [aria-pressed=true] {
+#locke-settings #locke-grid .locke-pick[aria-pressed=true] {
     background: linear-gradient(0deg,#b68c453d,transparent);
     box-shadow: inset 0 -2px #dbb65c;
 }
 #locke-grid [aria-pressed=true] img { outline: 2px solid #f0d594; }
+#locke-settings #locke-grid .locke-favorite {
+    position: absolute;
+    top: 46px;
+    left: calc(50% + 9px);
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 10px 0 0;
+    background: rgba(1, 10, 19, .84);
+    color: #cdbe91;
+    fill: none;
+    transition: color 120ms, background-color 120ms;
+}
+#locke-settings #locke-grid .locke-favorite[aria-pressed=true] {
+    fill: currentColor;
+    color: #ffcf61;
+}
+#locke-settings #locke-grid .locke-favorite:is(:hover,:focus-visible) {
+    background: #161d26;
+    color: #fff0bd;
+}
 
 
 /* Tint UI surfaces and masks only. Keep portraits, currencies and presence indicators intact. */
@@ -662,4 +721,57 @@ lol-uikit-flat-input:focus-within,
 :root :is(.ps-scrollbar-y-rail,.ps-scrollbar-x-rail,.ps__rail-y,.ps__rail-x):hover
 :is(.ps-scrollbar-y,.ps-scrollbar-x,.ps__thumb-y,.ps__thumb-x,.ps__scrollbar-y,.ps__scrollbar-x) {
     background-color: var(--skin-highlight) !important;
+}
+
+/* Leave Back and the right-hand controls available in both states. */
+.v2-header-component .lobby-header-content > :is(.lobby-header-map-icon, .lobby-header-description, .lobby-header-tooltip, .show-tutorial-button),
+.v2-lobby-root-component .party-members-container {
+    transition: opacity 180ms ease, visibility 0s;
+}
+:root.act-hide-banners .v2-header-component .lobby-header-content > :is(.lobby-header-map-icon, .lobby-header-description, .lobby-header-tooltip, .show-tutorial-button),
+:root.act-hide-banners .v2-lobby-root-component .party-members-container {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition-delay: 0s, 180ms;
+}
+:root.act-hide-banners .v2-header-component .lobby-header-content > :is(.lobby-header-map-icon, .lobby-header-description, .lobby-header-tooltip, .show-tutorial-button),
+:root.act-hide-banners .v2-header-component .lobby-header-content > :is(.lobby-header-map-icon, .lobby-header-description, .lobby-header-tooltip, .show-tutorial-button) *,
+:root.act-hide-banners .v2-lobby-root-component .party-members-container,
+:root.act-hide-banners .v2-lobby-root-component .party-members-container * {
+    pointer-events: none !important;
+}
+#act-banner-toggle {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin: 0 18px 0 0;
+    border: 2px solid #c8aa6e;
+    border-radius: 50%;
+    background: #1e2328;
+    color: #cdbe91;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-app-region: no-drag;
+    transition: color 150ms, border-color 150ms, box-shadow 150ms;
+}
+#act-banner-toggle .slash { opacity: 0; }
+.act-hide-banners #act-banner-toggle .slash { opacity: 1; }
+.act-hide-banners #act-banner-toggle {
+    color: var(--skin-accent);
+    border-color: currentColor;
+    background: var(--skin-surface);
+}
+#act-banner-toggle:is(:hover, :focus-visible) {
+    color: #f0e6d2;
+    border-color: currentColor;
+    box-shadow: 0 0 8px var(--skin-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+    .v2-header-component .lobby-header-content > :is(.lobby-header-map-icon, .lobby-header-description, .lobby-header-tooltip, .show-tutorial-button),
+    .v2-lobby-root-component .party-members-container,
+    #act-banner-toggle { transition: none !important; }
 }
