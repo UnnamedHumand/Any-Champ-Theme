@@ -28,6 +28,10 @@ The gallery includes 173 champions and 2,149 illustrations, counting base appear
 
 Click the eye in the lobby header to hide player banners, invitation slots and the mode title. The same setting applies during matchmaking. Click again to restore them.
 
+## Contact
+
+For questions or feedback about the theme, message me on Discord at `@comb0brak3r`.
+
 ## Credits
 
 Theme code is available under the [MIT license](LICENSE). League of Legends, champion portraits and splash artwork belong to Riot Games. This is an unofficial fan project.
